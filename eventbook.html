@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="eventbook.css">
+    <title>ฟอร์มจองกิจกรรม</title>
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 จองกิจกรรม</h1>
+            <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อจองกิจกรรม</p>
+        </div>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label class="form-label" for="eventName">ชื่อนามสกุล *</label>
+                <input type="text" id="eventName" class="form-input" placeholder="กรุณาระบุชื่อ-นามสกุล">
+                <div class="error-message" id="nameError">ชื่อ-นามสกุลต้องมีอย่างน้อย 2 คำ</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="eventDate">เบอร์โทรศัพท์ *</label>
+                <input type="tel" id="eventDate" class="form-input" placeholder="กรุณาระบุเบอร์โทรศัพท์">
+                <div class="error-message" id="phoneError">เบอร์โทรศัพท์ต้องมีความยาว 10 หลัก (ขึ้นต้นด้วย 0)</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="ticketType">เลือกประเภท *</label>
+                <select id="ticketType" class="form-select">
+                    <option value="">-- เลือกประเภท --</option>
+                    <option value="ปกติ">ปกติ</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Premium">Premium</option>
+                </select>
+                <div class="error-message" id="typeError">กรุณาเลือกประเภท</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="quantity">จำนวนตั้ง *</label>
+                <input type="number" id="quantity" class="form-input" placeholder="จำนวน" min="1" max="5">
+                <div class="error-message" id="quantityError">จำนวนต้องอยู่ระหว่าง 1 ถึง 5</div>
+            </div>
+            
+            <div class="form-group" id="vipLimitGroup" style="display: none;">
+                <div class="error-message" id="vipLimitError" style="display: block; color: #e53e3e;">
+                    สำหรับประเภท VIP หรือ Premium จำนวนตั๋วต้องไม่เกิน 2 ใบ
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                จองกิจกรรม 🎫
+            </button>
+        </form>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="success-modal">
+        <div class="modal-content">
+            <h2>✅ จองสำเร็จ!</h2>
+            <p id="bookingDetails">ข้อมูลการจองของคุณได้รับการบันทึกเรียบร้อยแล้ว</p>
+            <button class="close-btn" onclick="closeModal()">ปิด</button>
+        </div>
+    </div>
+    <script src="eventbook.js"></script>
+</body>
+</html>
